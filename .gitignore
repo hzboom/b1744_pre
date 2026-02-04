@@ -1,0 +1,10 @@
+# Ignore script and prompt folders
+script/
+prompt/
+config.json
+analysis.md
+out/
+diff_code.txt
+
+# IDE specific ignores
+.idea/

@@ -1,0 +1,25 @@
+# Git files
+.git/
+.gitignore
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build directories
+out/
+target/
+build/
+
+# Docker files
+Dockerfile
+.dockerignore
+build_docker.sh
+run_docker.sh
+
+# OS files
+.DS_Store
+Thumbs.db
