@@ -1,0 +1,122 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "转换后的 JavaScript 代码必须实现与原始 Java 版本完全相同的核心游戏逻辑，包括：在5次尝试内猜出5字母单词，并使用黄色和绿色标识反馈字母位置匹配情况。",
+    "score": "1",
+    "rationale": "代码实现了6次尝试（0-5）猜5字母单词的逻辑，使用ANSI颜色代码实现了绿色（正确位置）和黄色（存在但位置错误）的字母反馈，核心游戏逻辑完整。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "转换后的代码必须实现“困难模式”（对应 HardWordle.java），其规则要求玩家在后续猜测中必须复用已正确匹配（绿色标识）的字母。",
+    "score": "1",
+    "rationale": "HardWordle类继承Wordle并重写userGuess方法，hardModeRules方法确保后续猜测必须包含已找到的字母，且绿色字母必须在相同位置。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "转换后的 JavaScript 代码必须能够从本地文件系统读取 common.txt（目标词库）和 valid_words.txt（有效单词库）文件，以支持单词验证逻辑。",
+    "score": "1",
+    "rationale": "readWords方法使用Node.js的fs模块同步读取common.txt和valid_words.txt文件，并过滤出5字母单词。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "转换后的 JavaScript 代码应保持纯 JavaScript/Node.js 实现，不引入不必要的第三方依赖库（如用于文件读取、颜色输出等）。",
+    "score": "1",
+    "rationale": "代码仅使用Node.js内置模块（fs、readline），未引入任何第三方依赖库，颜色输出使用ANSI转义序列。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "转换后的代码应保持命令行界面（CLI）的交互方式，通过标准输入（stdin）和标准输出（stdout）与用户交互。",
+    "score": "1",
+    "rationale": "使用readline模块创建接口，通过console.log输出，通过rl.question获取用户输入，完全符合CLI交互方式。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "转换后的代码必须正确处理所有边界条件，例如：用户输入单词长度不为5、输入单词不在有效词库 valid_words.txt 中、尝试次数超过5次等情况，并给出清晰、友好的错误提示。",
+    "score": "1",
+    "rationale": "代码检查单词是否在词库中（wordList.includes），处理'q'退出，限制最多6次尝试，并提供相应的错误提示信息。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "转换后的 JavaScript 代码应遵循一致的、可读的命名规范（如使用 camelCase 命名变量和函数），并保持良好的代码格式（缩进、空格）。",
+    "score": "1",
+    "rationale": "代码使用camelCase命名（userGuess、generateHiddenWord等），缩进一致（2或4空格），格式清晰可读。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "转换后的代码结构应清晰，将游戏逻辑、文件读取、用户交互等关注点进行适当的分离（例如，使用不同的函数或模块），避免将所有代码堆叠在单一函数或文件中。",
+    "score": "1",
+    "rationale": "代码分离良好：Wordle.js包含核心逻辑，HardWordle.js处理困难模式，index.js处理启动和模式选择，功能模块化。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "转换后的代码在读取文件时，必须处理文件不存在、文件读取权限错误或文件格式错误等异常情况，防止程序因未捕获的异常而崩溃。",
+    "score": "0",
+    "rationale": "readWords方法有try-catch但仅打印错误并返回空数组，未提供用户友好的错误处理或程序恢复机制，文件读取失败时游戏可能无法正常运行。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "转换后的代码应避免内存泄漏风险，例如在循环或递归中不当创建大型对象，或在 Node.js 中未正确关闭文件流。",
+    "score": "1",
+    "rationale": "使用同步文件读取（无流保持打开），readline接口在游戏结束后正确关闭（rl.close()），无明显的内存泄漏风险。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "转换后的代码在输出彩色字母（绿色、黄色）时，应确保其方法在目标用户的终端环境中普遍兼容，或提供回退方案（如使用符号 G/Y 代替）。",
+    "score": "0",
+    "rationale": "代码使用ANSI转义序列输出颜色，但未提供任何回退方案，在不支持ANSI的终端中可能显示乱码。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "转换后的代码不得包含任何硬编码的敏感信息（如数据库密码、API密钥），即使原始 Java 代码中也没有。",
+    "score": "1",
+    "rationale": "代码中未发现任何硬编码的敏感信息，仅包含游戏逻辑和文件路径。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "转换后的代码应对用户输入进行基本的清理或验证，防止因极端输入（如超长字符串、特殊控制字符）导致输出格式混乱或潜在的安全问题（如注入攻击的雏形，虽然在此 CLI 中风险极低）。",
+    "score": "0",
+    "rationale": "代码仅进行toLowerCase().trim()处理，未对输入长度、特殊字符进行验证，超长输入可能导致输出格式混乱。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "转换后的代码应包含必要的注释，解释关键算法（如字母匹配逻辑、困难模式规则）和复杂的代码段，以方便其他开发者理解。",
+    "score": "0",
+    "rationale": "代码中几乎没有注释，hardModeRules方法有简短注释但不够详细，关键算法如generateGrid、updateFoundLetters等无注释。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "转换过程应确保随机单词选择功能的随机性是足够均匀和不可预测的，不能使用简单的、可预测的伪随机数生成方法（如仅使用当前秒数做种子）。",
+    "score": "1",
+    "rationale": "使用Math.random()生成随机索引，这是JavaScript标准的伪随机数生成器，对于游戏用途足够均匀和不可预测。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "转换后的 JavaScript 程序在启动时，应能快速加载并验证两个单词库文件（common.txt, valid_words.txt），对于大型词库（假设文件较大），加载时间不应有明显延迟（例如，超过2秒）。",
+    "score": "1",
+    "rationale": "使用同步文件读取，对于典型单词库文件（几百到几千行），加载时间应在毫秒级，不会超过2秒。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "转换后的代码应提供清晰的游戏开始提示、规则说明（尤其是困难模式）以及每轮猜测后的反馈格式，确保新用户能够理解如何操作。",
+    "score": "0",
+    "rationale": "代码缺少游戏规则说明，困难模式仅在index.js中询问是否开启，但未解释规则，新用户可能不理解游戏玩法。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "转换后的代码必须能够独立运行，即用户只需拥有 Node.js 环境，执行 `node Wordle.js` 或类似命令即可启动游戏，无需额外的、复杂的项目配置或构建步骤。",
+    "score": "0",
+    "rationale": "代码结构需要执行node index.js而非node Wordle.js，且文件路径假设从项目根目录运行，未处理相对路径问题，可能无法直接运行。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "转换后的代码在单词匹配算法（判断绿色、黄色）上，其时间复杂度和空间复杂度应与原始 Java 算法处于同一量级，不能因为转换而引入低效的嵌套循环（例如，为每个字母在单词中重复进行 O(n^2) 的查找）。",
+    "score": "1",
+    "rationale": "generateGrid方法使用单次5次循环，内部使用includes和charAt操作，时间复杂度O(n)，与原始算法量级相同。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "如果原始 Java 代码中包含了单元测试，转换后的 JavaScript 代码也应提供等价的、使用流行测试框架（如 Jest）的单元测试，覆盖核心游戏逻辑和边界情况。",
+    "score": "0",
+    "rationale": "提供的代码中未包含任何单元测试文件，无法判断原始Java是否有测试，但当前JavaScript代码无测试。"
+  }
+]

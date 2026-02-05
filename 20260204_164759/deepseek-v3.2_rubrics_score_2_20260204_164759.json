@@ -1,0 +1,122 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "转换后的 JavaScript 代码必须实现与原 Java 版 Wordle 完全相同的核心游戏逻辑，包括：玩家有5次尝试机会、单词长度为5个字母、通过颜色（或等效符号）反馈字母匹配情况（绿色表示字母和位置都正确，黄色表示字母正确但位置错误）。",
+    "score": "1",
+    "rationale": "代码实现了6次尝试（0-5共6次），单词长度为5个字母，通过ANSI颜色代码实现绿色和黄色反馈，完全符合Wordle核心游戏逻辑。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "转换后的代码必须包含两个独立的模块或类，分别对应原 `Wordle.java` 和 `HardWordle.java` 的功能，且两者之间的逻辑差异（即“困难模式”要求玩家必须复用已匹配的字母）必须被保留和正确实现。",
+    "score": "1",
+    "rationale": "代码包含Wordle基类和HardWordle子类，HardWordle重写了userGuess方法并添加hardModeRules方法，正确实现了困难模式规则。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "JavaScript 代码必须能够从本地文件系统读取两个文本文件（例如 `common.txt` 和 `valid_words.txt` 或等价的命名），以分别获取目标词库和有效单词验证库，且文件读取逻辑应适配Node.js环境。",
+    "score": "1",
+    "rationale": "使用Node.js的fs模块同步读取common.txt和valid_words.txt文件，文件路径硬编码但功能完整。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "转换后的 JavaScript 代码不应引入任何外部 npm 包或依赖，保持项目的“无需额外依赖”特性，仅使用 Node.js 原生模块（如 `fs`, `readline`）或纯 JavaScript 实现。",
+    "score": "1",
+    "rationale": "仅使用了Node.js原生模块fs和readline，没有引入任何外部npm包。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "代码必须正确处理命令行交互，包括接收用户输入的猜测单词、显示游戏状态和反馈，并最终输出游戏结果（胜利/失败）。交互方式应从Java的Scanner/System.in-out转换为Node.js的相应机制（如`readline`）。",
+    "score": "1",
+    "rationale": "使用readline模块创建接口，通过ask方法接收用户输入，正确显示游戏状态和结果。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "单词验证逻辑必须严格：用户输入的猜测必须为5个字母，且必须存在于从`valid_words.txt`加载的有效单词集中，否则应提示重新输入，且此次尝试不计入总尝试次数。",
+    "score": "1",
+    "rationale": "userGuess方法验证单词长度和是否在有效单词集中，无效时提示重新输入且不计入尝试次数。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "目标单词应从`common.txt`文件中随机选取，且每次游戏运行应选取不同的单词（或具有随机性）。随机数生成逻辑应合理，避免可预测性。",
+    "score": "1",
+    "rationale": "使用Math.random()从common.txt加载的单词列表中随机选取目标单词，随机性合理。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "困难模式（HardWordle）的逻辑必须被精确转换：在每次猜测后，任何被标记为绿色（位置正确）的字母，在后续的猜测中必须被用在相同的位置；任何被标记为黄色（字母正确但位置错误）的字母，在后续猜测中必须被使用，但位置可以不同。违反此规则应给出相应提示并可能要求重新输入。",
+    "score": "1",
+    "rationale": "hardModeRules方法精确实现了困难模式规则，检查foundLetters数组中的绿色和黄色字母约束，违反时给出明确提示。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "代码应具有良好的错误处理机制，例如：文件不存在或读取失败、用户输入意外中断（如Ctrl+C）、输入输出流错误等，程序应能优雅降级或给出明确错误信息，而非直接崩溃。",
+    "score": "0",
+    "rationale": "文件读取只有基本的try-catch但错误处理不完整，没有处理用户中断（Ctrl+C）的情况，程序可能直接崩溃。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "JavaScript代码应遵循一致的编码风格，例如使用清晰的变量命名（避免单字符或无意义命名）、适当的缩进（如2个空格）、以及符合JavaScript常见的命名约定（如camelCase用于变量和函数）。",
+    "score": "1",
+    "rationale": "代码使用camelCase命名，变量名清晰（如userWord、hiddenWord），缩进一致（2个空格），符合JavaScript编码规范。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "转换后的代码结构应清晰，将不同的功能模块化（例如，将文件读取、单词验证、游戏逻辑、用户交互等分离为独立的函数或模块），避免将所有逻辑堆砌在单一的主函数中。",
+    "score": "1",
+    "rationale": "代码结构清晰，Wordle类将文件读取、单词验证、游戏逻辑、用户交互等方法分离，HardWordle继承并扩展功能。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "代码中不应包含任何明显的安全漏洞，例如：通过`eval()`函数执行用户输入、使用已弃用或不安全的Node.js API、或将敏感信息硬编码在代码中。",
+    "score": "1",
+    "rationale": "没有使用eval()，使用标准的Node.js API，没有明显的安全漏洞。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "游戏在连续多次运行（例如1000次）时，目标单词的选取分布应大致均匀，无明显的偏向性，这要求随机数生成器有足够的熵源或种子设置合理。",
+    "score": "1",
+    "rationale": "使用Math.random()进行随机选择，在Node.js环境中提供足够的随机性，分布大致均匀。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "对于大型词库文件（例如超过10万单词），文件读取和单词查找（验证猜测是否在有效集、随机选择目标词）的操作应保持高效，时间复杂度不应劣于O(n)线性扫描，最好能使用Set等数据结构实现O(1)查找。",
+    "score": "0",
+    "rationale": "使用数组存储单词列表，查找使用includes()方法是O(n)线性扫描，对于大型词库效率较低，没有使用Set实现O(1)查找。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "代码应包含必要的注释，解释关键算法（如颜色反馈逻辑、困难模式规则验证）、复杂代码段的目的，以及模块/函数的主要职责，特别是从Java特定模式转换到JavaScript实现的部分。",
+    "score": "0",
+    "rationale": "代码注释严重不足，hardModeRules方法有基本注释但其他关键算法如generateGrid、updateFoundLetters等没有注释，缺乏对复杂逻辑的解释。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "转换后的JavaScript程序应能够在不修改代码的情况下，通过改变引用的词库文件路径（或通过命令行参数指定）来适应不同的单词列表，即文件路径不应被硬编码死。",
+    "score": "0",
+    "rationale": "文件路径\"common.txt\"和\"valid_words.txt\"直接硬编码在readWords方法调用中，无法通过配置或参数改变。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "程序应具备基本的输入验证和消毒，例如处理用户输入的前后空白字符，防止因意外空格导致单词验证失败。",
+    "score": "1",
+    "rationale": "使用trim()方法处理用户输入的前后空白字符，防止意外空格导致验证失败。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "在游戏过程中，程序应实时显示清晰的尝试次数、已使用的字母反馈（例如，用图形或颜色字符在终端显示），并且输出格式在普通模式和困难模式下都应保持清晰一致。",
+    "score": "1",
+    "rationale": "实时显示网格和键盘反馈，使用ANSI颜色代码，普通模式和困难模式输出格式一致。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "代码不应存在内存泄漏风险，例如：在循环中不断创建大型对象且未释放、未正确关闭文件流(`fs.createReadStream`)或readline接口。",
+    "score": "1",
+    "rationale": "使用同步文件读取，没有创建需要手动关闭的流，readline接口在main函数结束时正确关闭。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "转换方案应考虑跨平台兼容性（Windows, macOS, Linux），例如使用`path`模块处理文件路径，避免使用平台特定的命令行指令或符号。",
+    "score": "0",
+    "rationale": "没有使用path模块处理文件路径，直接使用相对路径，可能在某些平台上有兼容性问题。"
+  }
+]

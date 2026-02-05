@@ -1,0 +1,122 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "转换后的 JavaScript 代码必须实现与原 Java 版 Wordle 完全相同的核心游戏逻辑，包括：在5次尝试内猜出5字母单词，并使用黄色和绿色标识反馈字母的位置匹配情况（字母正确且位置正确为绿色，字母正确但位置错误为黄色）。",
+    "score": "1",
+    "rationale": "代码实现了6次尝试（0-5）猜5字母单词，generateGrid方法使用ANSI_GREEN和ANSI_YELLOW正确标识字母位置匹配情况，完全符合Wordle核心逻辑。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "转换后的 JavaScript 代码必须实现“困难模式”（HardWordle），其规则必须严格遵循“必须复用已匹配的字母（绿色标识）”。",
+    "score": "1",
+    "rationale": "HardWordle类继承Wordle并重写userGuess方法，hardModeRules方法严格检查foundLetters[1]中绿色字母必须在相同位置出现，符合困难模式规则。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "转换后的 JavaScript 代码必须从外部文件（如 common.txt 和 valid_words.txt）读取单词库，而不是将单词硬编码在代码中。",
+    "score": "1",
+    "rationale": "readWords方法使用fs.readFileSync从common.txt和valid_words.txt读取单词，单词未硬编码在代码中。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "转换后的 JavaScript 代码必须保持命令行界面（CLI）的交互方式，不应引入图形用户界面（GUI）或 Web 界面。",
+    "score": "1",
+    "rationale": "代码使用readline模块进行命令行交互，通过console.log输出，完全保持CLI方式，未引入GUI或Web界面。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "转换后的 JavaScript 代码应具有良好的模块化结构，例如将游戏逻辑、单词验证、文件读取、用户交互等分离到不同的函数或模块中，避免将所有代码堆砌在单一全局作用域下。",
+    "score": "1",
+    "rationale": "代码分为Wordle.js、HardWordle.js和index.js三个模块，Wordle类封装游戏逻辑，HardWordle扩展困难模式，index.js处理启动和模式选择，结构清晰模块化。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "转换后的 JavaScript 代码必须包含对用户输入的有效性验证，例如检查输入是否为5个字母的单词，并且是否存在于有效单词库（valid_words.txt）中。",
+    "score": "1",
+    "rationale": "userGuess方法验证输入是否在wordList中且长度为5，HardWordle还额外验证困难模式规则，输入验证完整。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "转换后的 JavaScript 代码在读取文件时，必须包含基本的错误处理（例如，文件不存在或读取失败时应给出清晰的错误信息并优雅退出或处理，而不是导致程序崩溃）。",
+    "score": "0",
+    "rationale": "readWords方法有try-catch但仅打印错误到控制台并返回空数组，未优雅退出或提供清晰用户提示，可能导致后续逻辑错误。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "转换后的 JavaScript 代码应遵循一致的 JavaScript 编码风格，例如使用 `const`/`let` 而非 `var`（ES6+），使用箭头函数或传统函数保持一致性，以及合理的缩进和命名规范（如 camelCase 用于变量和函数）。",
+    "score": "1",
+    "rationale": "代码使用const/let而非var，函数使用传统function和async/await，命名采用camelCase，缩进规范，编码风格一致。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "转换后的 JavaScript 代码不得包含任何明显的安全漏洞，例如，在拼接文件路径或处理用户输入时，应避免路径遍历攻击（Path Traversal）的潜在风险。",
+    "score": "0",
+    "rationale": "readWords直接使用filename参数拼接路径，未对用户输入进行路径规范化或验证，存在路径遍历风险。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "转换后的 JavaScript 代码应在游戏循环或用户输入等待期间，合理管理内存，避免内存泄漏。例如，在 Node.js 环境中，应确保事件监听器（如 readline）在适当的时候被关闭。",
+    "score": "1",
+    "rationale": "index.js中main函数最后调用rl.close()关闭readline接口，playAgain退出时调用process.exit(0)，合理管理资源避免泄漏。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "转换后的 JavaScript 代码对于单词匹配算法（生成绿色/黄色反馈）的时间复杂度应保持高效，对于单词库大小（如数千个单词）的多次匹配操作，不应有显著的性能瓶颈（例如，避免使用嵌套循环的 O(n^2) 算法当有更优解时）。",
+    "score": "1",
+    "rationale": "generateGrid使用单次5次循环检查每个字母，时间复杂度O(n)，单词库缓存在数组中，验证时使用includes方法，算法高效。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "转换后的 JavaScript 代码应提供清晰、彩色的命令行输出，以区分绿色、黄色和默认颜色的字母，提升用户体验。这可以通过使用 ANSI 转义码或第三方库（如 `chalk`）实现。",
+    "score": "1",
+    "rationale": "代码定义ANSI_GREEN、ANSI_YELLOW、ANSI_BLACK等常量，generateGrid和updateKeyboard使用ANSI转义码实现彩色输出，体验良好。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "转换后的 JavaScript 代码必须正确处理边缘情况，例如：当用户输入空行、直接按回车、或输入非字母字符时，程序应给出友好提示并允许重新输入，而不是崩溃或进入错误状态。",
+    "score": "1",
+    "rationale": "userGuess方法对输入进行trim()和toLowerCase()处理，空输入会进入验证循环并提示输入有效单词，正确处理边缘情况。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "转换后的 JavaScript 代码在文件读取后，应将单词库数据缓存在内存中合适的数据结构（如 Set 或 Array）中，以避免每次验证单词时都重复读取文件。",
+    "score": "1",
+    "rationale": "playGame中调用readWords读取文件到hiddenWordList和validWordList数组并缓存，后续验证直接使用缓存数组，未重复读取文件。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "转换后的 JavaScript 代码应包含必要的代码注释，至少对核心算法（如颜色反馈生成逻辑）、关键函数和模块的作用进行简要说明，以方便其他开发者（尤其是初学者）理解。",
+    "score": "0",
+    "rationale": "代码几乎没有任何注释，hardModeRules方法有单行注释但过于简单，核心算法如generateGrid、updateFoundLetters等均无注释。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "转换后的 JavaScript 代码的运行环境应明确（如 Node.js），并在代码文件顶部或 README 中（如果生成）注明所需的 Node.js 最低版本（如 >= 14），如果使用了 ES6+ 特性。",
+    "score": "0",
+    "rationale": "代码中未注明Node.js版本要求，虽然使用了ES6+特性如const/let、class、async/await，但无版本说明。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "转换后的 JavaScript 代码应避免使用已弃用（deprecated）的 API，例如，在 Node.js 中应使用 `fs.promises` API 而非回调风格的 `fs` API 进行异步文件读取，以符合现代最佳实践。",
+    "score": "0",
+    "rationale": "使用fs.readFileSync同步读取文件，而非fs.promises异步API，虽然未弃用但不符合现代异步最佳实践。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "转换后的 JavaScript 代码对于“困难模式”的已匹配字母复用检查，必须精确到字母和位置，即后续猜测中，之前被标记为绿色（位置正确）的字母必须在相同位置再次出现，否则该猜测应被判定为无效。",
+    "score": "1",
+    "rationale": "hardModeRules方法第二个循环精确检查foundLetters[1][i]中绿色字母是否在userWord.charAt(i)相同位置出现，检查精确到字母和位置。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "转换后的 JavaScript 代码应设计为可配置的，例如，尝试次数（5次）、单词长度（5字母）等应定义为常量或可从配置中读取，而不是硬编码在逻辑各处，以提高可维护性。",
+    "score": "0",
+    "rationale": "尝试次数6、单词长度5等数值硬编码在循环条件、数组长度等多处，未定义为常量或可配置参数。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "转换后的 JavaScript 代码在游戏结束后（无论胜利或失败），应清晰显示目标单词，并提供是否开始新游戏的选项，形成完整的用户体验闭环。",
+    "score": "1",
+    "rationale": "游戏结束显示目标单词（ANSI_RED + hiddenWord），调用playAgain提供y/n选项开始新游戏，形成完整闭环。"
+  }
+]

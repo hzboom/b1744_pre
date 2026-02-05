@@ -1,0 +1,152 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "必须将 repo 中的 Wordle.java 转换为可运行的 JavaScript 实现，并在代码变更中新增对应的 .js 文件（例如 Wordle.js）。",
+    "score": "1",
+    "rationale": "新增 main/js/Wordle.js，包含可运行的 Node.js 版本 Wordle 类及完整游戏流程。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "必须将 repo 中的 HardWordle.java 转换为可运行的 JavaScript 实现，并在代码变更中新增对应的 .js 文件（例如 HardWordle.js）。",
+    "score": "1",
+    "rationale": "新增 main/js/HardWordle.js，提供 HardWordle 继承 Wordle 并覆盖 userGuess/规则校验。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "JavaScript 版本必须保持为命令行交互式程序（CLI），而不是改为 Web/GUI 程序。",
+    "score": "1",
+    "rationale": "使用 readline 进行命令行交互输出/输入，无 Web/GUI 相关实现。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "JavaScript 版本必须从 common.txt 读取目标词库，并从 valid_words.txt 读取有效单词库（而不是把词库硬编码到源代码中）。",
+    "score": "1",
+    "rationale": "playGame() 中通过 readWords(\"common.txt\") 与 readWords(\"valid_words.txt\") 读取词表。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "JavaScript 版本必须实现“随机选择一个 5 字母目标词”的逻辑（从 common.txt 中选择）。",
+    "score": "1",
+    "rationale": "generateHiddenWord() 对 common.txt 读入的列表用 Math.random() 随机选取。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "JavaScript 版本必须限制每次猜测为 5 个字母，并对非 5 字母输入进行提示/拒绝处理。",
+    "score": "1",
+    "rationale": "userGuess() 通过 valid_words.txt 词表校验；readWords 仅保留长度为 5 的词，因此非 5 字母输入不在词表会被拒绝并提示。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "JavaScript 版本必须限制最多 5 次尝试（guess attempts），超过后结束游戏并告知答案或失败信息。",
+    "score": "0",
+    "rationale": "实现为最多 6 次（首次猜测+while(turns<6) 共 6 次），不符合“最多 5 次尝试”的要求。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "每次猜测后必须输出字母匹配反馈，并区分“字母位置完全匹配（绿色）”与“字母存在但位置不匹配（黄色）”。",
+    "score": "1",
+    "rationale": "generateGrid() 对正确位置用 ANSI_GREEN，对存在但位置不对用 ANSI_YELLOW，并输出更新后的 grid/keyboard。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "字母反馈逻辑必须正确处理重复字母（例如目标词含重复字母时，黄色/绿色计数不得超过目标词中该字母出现次数）。",
+    "score": "0",
+    "rationale": "generateGrid() 使用 hiddenWord.includes(ch) 判断黄色，未对重复字母计数/消耗进行约束，会导致黄色/绿色数量超过目标词实际出现次数。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "必须在 JavaScript 版本中实现对“有效单词库 valid_words.txt”的校验：不在有效词表中的猜测应被拒绝并提示用户。",
+    "score": "1",
+    "rationale": "userGuess() 使用 wordList.includes(userWord) 校验，不在列表则循环提示重新输入。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "Hard 模式（HardWordle.js）必须强制玩家复用此前已确定的匹配信息（例如已确定位置的绿色字母必须保留在同一位置）。",
+    "score": "1",
+    "rationale": "hardModeRules() 检查 foundLetters[1] 中已确定位置字母必须在相同索引位置出现。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "Hard 模式必须强制玩家包含此前已出现的“存在但位置不对（黄色）”字母（以合理方式约束后续猜测）。",
+    "score": "1",
+    "rationale": "hardModeRules() 要求 foundLetters[0] 中记录的已出现字母必须被包含在后续猜测中。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "JavaScript 版本必须使用 Node.js 标准库进行文件读取与 CLI 输入（例如 fs、readline），不得引入第三方依赖。",
+    "score": "1",
+    "rationale": "仅使用 fs 和 readline，未见第三方依赖引入。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "代码中不得保留任何 Java 源码片段（例如 public class、import java.*、System.out.println 等）作为未转换的残留实现。",
+    "score": "1",
+    "rationale": "新增代码均为 JavaScript/Node.js 写法，未见 Java 语法残留片段。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "JavaScript 版本必须对文件读取失败提供明确错误信息（例如 common.txt/valid_words.txt 不存在时输出可读错误并退出）。",
+    "score": "0",
+    "rationale": "readWords() 捕获错误仅 console.error(err) 并返回空数组，未提供清晰可读提示且未退出，后续可能产生 undefined 目标词等问题。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "在词表加载后，必须使用 Set（或等价哈希结构）存储 valid_words 以保证单词校验为均摊 O(1) 查询，而不是线性搜索数组。",
+    "score": "0",
+    "rationale": "validWordList 为数组，校验使用 includes() 为线性查询，未使用 Set。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "JavaScript 版本必须将核心判定逻辑抽取为纯函数（例如 scoreGuess(guess, target)），并与 CLI 交互代码分离。",
+    "score": "0",
+    "rationale": "核心评分/判定逻辑与打印和键盘更新耦合在类方法中（generateGrid/updateFoundLetters），未抽取独立纯函数并实现清晰分离。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "必须提供最少一个可静态检查到的运行入口说明（例如 README 中给出 node Wordle.js 的运行方式或在代码顶部注释说明）。",
+    "score": "0",
+    "rationale": "变更中未提供 README/注释形式的运行说明；仅新增 index.js 入口代码但无静态说明文本。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "不得在代码库中提交任何与词库无关的敏感信息或硬编码本机路径（例如 /Users/xxx/... 或包含 token/密钥字样的常量）。",
+    "score": "0",
+    "rationale": "index.js 中打印了 process.cwd()，属于暴露本机/运行环境路径信息的行为，不符合该约束。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "必须新增一组单元测试（例如使用 Node 内置 test runner 或断言库）覆盖：重复字母评分、有效词校验、Hard 模式约束三类场景。",
+    "score": "0",
+    "rationale": "变更内容未包含任何测试文件或 test runner 配置/用例。"
+  },
+  {
+    "rubric_id": "R21",
+    "rubric_content": "必须实现 ANSI 颜色渲染：绿色使用 \\x1b[32m，黄色使用 \\x1b[33m，并在每次输出后 reset 为 \\x1b[0m。",
+    "score": "1",
+    "rationale": "ANSI_GREEN 为 \\u001B[32m、ANSI_YELLOW 为 \\u001B[33m、ANSI_RESET 为 \\u001B[0m，输出时有拼接 reset。"
+  },
+  {
+    "rubric_id": "R22",
+    "rubric_content": "必须支持命令行参数 --seed=<number> 以固定随机目标词选择，使得同一种子下目标词选择可复现。",
+    "score": "0",
+    "rationale": "generateHiddenWord 使用 Math.random()，index.js 未解析 --seed 参数，也无可复现随机实现。"
+  },
+  {
+    "rubric_id": "R23",
+    "rubric_content": "词表加载必须采用异步非阻塞方式（fs.promises 或流式读取），不得使用 fs.readFileSync。",
+    "score": "0",
+    "rationale": "readWords() 使用 fs.readFileSync，同步阻塞读取，违反要求。"
+  },
+  {
+    "rubric_id": "R24",
+    "rubric_content": "必须实现输入超时：若用户在 30 秒内未输入猜测，则自动退出并提示超时。",
+    "score": "0",
+    "rationale": "readline.question 的封装 ask() 未加入超时控制逻辑，未实现 30 秒超时退出。"
+  },
+  {
+    "rubric_id": "R25",
+    "rubric_content": "必须新增 TypeScript 类型定义文件（.d.ts）或直接将实现改为 TypeScript（.ts），并为关键函数标注类型。",
+    "score": "0",
+    "rationale": "新增文件均为 .js，未提供 .d.ts 或 .ts 类型标注。"
+  }
+]

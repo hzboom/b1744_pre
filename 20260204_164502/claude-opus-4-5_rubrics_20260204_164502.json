@@ -1,0 +1,170 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "代码必须将 Wordle.java 文件转换为 JavaScript 实现，保留原有的核心游戏逻辑",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求将 Wordle.java 转换为 JavaScript，这是核心显性要求，可通过检查是否存在对应的 JavaScript 文件及其功能实现来验证。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "代码必须将 HardWordle.java 文件转换为 JavaScript 实现，保留困难模式的特殊规则",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求将 HardWordle.java 转换为 JavaScript，这是核心显性要求，可通过检查是否存在对应的 JavaScript 文件及困难模式逻辑来验证。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "JavaScript 代码必须实现5次猜测机会的限制，与原 Java 版本保持一致",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "原 Java 程序的核心玩法是5次尝试猜词，转换后应保持相同的游戏规则，可通过代码审查验证猜测次数限制逻辑。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "JavaScript 代码必须实现5字母单词的输入验证，拒绝非5字母的输入",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Wordle 游戏要求猜测5字母单词，输入验证是基本功能，可通过代码审查验证是否有长度校验逻辑。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "JavaScript 代码必须实现字母位置匹配反馈机制，能够区分绿色（位置正确）和黄色（字母存在但位置错误）状态",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是 Wordle 游戏的核心反馈机制，转换后必须保留，可通过代码审查验证反馈逻辑的实现。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "困难模式的 JavaScript 实现必须强制玩家复用已确认匹配的字母（绿色字母必须保持在相同位置，黄色字母必须在后续猜测中使用）",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "困难模式的核心规则是复用已匹配字母，这是 HardWordle 的关键特性，可通过代码审查验证约束逻辑。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "JavaScript 代码必须支持从文件或数据源读取目标词库（对应原 common.txt）",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本通过读取 common.txt 获取目标词，JavaScript 版本应保留类似的词库加载机制，可通过代码审查验证。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "JavaScript 代码必须支持从文件或数据源读取有效单词库（对应原 valid_words.txt）用于验证用户输入",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本通过 valid_words.txt 验证用户输入的单词是否有效，JavaScript 版本应保留此验证机制。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "JavaScript 代码必须实现随机选择目标单词的功能",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Wordle 游戏每局随机选择目标单词，这是基本游戏机制，可通过代码审查验证随机选词逻辑。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "JavaScript 代码必须实现命令行交互界面（CLI），支持用户输入和输出显示",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "原程序是 CLI 版本，转换后应保持相同的交互方式，可通过代码审查验证是否使用了 Node.js 的 readline 或类似模块。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "JavaScript 代码必须正确处理用户输入的大小写，将输入统一转换为小写或大写进行比较",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "单词比较应忽略大小写差异，这是用户体验的基本要求，可通过代码审查验证大小写处理逻辑。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "JavaScript 代码必须验证用户输入的单词是否在有效单词库中，对无效单词给出提示且不消耗猜测次数",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本有单词有效性验证，无效输入不应计入猜测次数，可通过代码审查验证验证逻辑和次数处理。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "JavaScript 代码中的变量和函数命名必须采用 camelCase 命名规范，符合 JavaScript 社区惯例",
+    "type": "Coding Style",
+    "necessity": "Implicit",
+    "rationale": "JavaScript 社区普遍采用 camelCase 命名规范，转换后的代码应遵循目标语言的惯例，可通过代码审查验证。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "JavaScript 代码必须包含适当的错误处理机制，处理文件读取失败、无效输入等异常情况",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "健壮的程序应处理各种异常情况，可通过代码审查验证是否有 try-catch 或错误回调处理。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "JavaScript 代码必须在游戏结束时显示正确答案（无论玩家是否猜中）",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是 Wordle 游戏的标准行为，游戏结束后应揭示答案，可通过代码审查验证游戏结束逻辑。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "JavaScript 代码必须使用现代 ES6+ 语法特性（如 const/let、箭头函数、模板字符串等）",
+    "type": "Coding Style",
+    "necessity": "Implicit",
+    "rationale": "现代 JavaScript 开发应使用 ES6+ 语法以提高代码可读性和可维护性，可通过代码审查验证语法使用。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "JavaScript 代码必须采用模块化设计，将 Wordle 基础类和 HardWordle 扩展类分离为独立模块或文件",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本有两个独立类文件，JavaScript 版本应保持类似的模块化结构，可通过代码审查验证文件组织。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "HardWordle 的 JavaScript 实现必须继承或复用 Wordle 的基础逻辑，体现面向对象或函数式的代码复用设计",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本 HardWordle 继承自 Wordle，JavaScript 版本应保持类似的继承或组合关系，可通过代码审查验证。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "JavaScript 代码必须包含关键函数和复杂逻辑的注释说明，特别是字母匹配算法和困难模式约束逻辑",
+    "type": "Documentation & Comments",
+    "necessity": "Implicit",
+    "rationale": "核心算法的注释有助于代码理解和维护，可通过代码审查验证关键部分是否有注释。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "JavaScript 代码必须正确处理重复字母的匹配逻辑（例如目标词为 'apple'，猜测 'paper' 时应正确标识每个 'p' 的状态）",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "重复字母的处理是 Wordle 算法的难点，需要精确计算每个字母的匹配状态，可通过代码审查验证算法正确性。"
+  },
+  {
+    "rubric_id": "R21",
+    "rubric_content": "JavaScript 代码必须提供清晰的游戏状态提示，包括当前猜测次数、剩余次数、胜利或失败信息",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "良好的用户体验需要清晰的状态反馈，可通过代码审查验证输出信息的完整性。"
+  },
+  {
+    "rubric_id": "R22",
+    "rubric_content": "JavaScript 代码不得包含硬编码的目标单词，必须从词库中动态获取",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "硬编码答案会破坏游戏公平性，可通过代码审查验证是否存在硬编码的目标词。"
+  },
+  {
+    "rubric_id": "R23",
+    "rubric_content": "JavaScript 代码必须能够在 Node.js 环境下直接运行，无需额外的构建步骤或第三方框架依赖",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "原 Java 版本无需额外依赖，JavaScript 版本应保持类似的简洁性，可通过代码审查验证依赖情况。"
+  },
+  {
+    "rubric_id": "R24",
+    "rubric_content": "困难模式的 JavaScript 实现必须在玩家违反复用规则时给出明确的错误提示，说明哪些字母必须被使用或保持位置",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "困难模式需要清晰的规则反馈帮助玩家理解约束，可通过代码审查验证错误提示的具体性。"
+  }
+]

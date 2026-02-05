@@ -1,0 +1,146 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "代码必须将 Wordle.java 文件转换为 JavaScript 实现，保留原有的核心游戏逻辑",
+    "score": "1",
+    "rationale": "Wordle.js 实现了完整的 Wordle 游戏核心逻辑，包括单词读取、猜测验证、网格生成、键盘更新等功能"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "代码必须将 HardWordle.java 文件转换为 JavaScript 实现，保留困难模式的特殊规则",
+    "score": "1",
+    "rationale": "HardWordle.js 继承 Wordle 类并实现了 hardModeRules 方法，强制玩家复用已发现的字母"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "JavaScript 代码必须实现5次猜测机会的限制，与原 Java 版本保持一致",
+    "score": "0",
+    "rationale": "代码实现了6次猜测机会（while (turns < 6) 加上初始的1次，共6次），不是5次"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "JavaScript 代码必须实现5字母单词的输入验证，拒绝非5字母的输入",
+    "score": "1",
+    "rationale": "通过 wordList.includes(userWord) 验证，wordList 只包含5字母单词（readWords 函数中 trimmed.length === 5）"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "JavaScript 代码必须实现字母位置匹配反馈机制，能够区分绿色（位置正确）和黄色（字母存在但位置错误）状态",
+    "score": "1",
+    "rationale": "generateGrid 方法使用 ANSI_GREEN 标识位置正确，ANSI_YELLOW 标识字母存在但位置错误"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "困难模式的 JavaScript 实现必须强制玩家复用已确认匹配的字母（绿色字母必须保持在相同位置，黄色字母必须在后续猜测中使用）",
+    "score": "1",
+    "rationale": "hardModeRules 方法检查 foundLetters[0]（黄色字母）和 foundLetters[1]（绿色字母位置），强制复用"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "JavaScript 代码必须支持从文件或数据源读取目标词库（对应原 common.txt）",
+    "score": "1",
+    "rationale": "readWords('common.txt') 从文件读取目标词库"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "JavaScript 代码必须支持从文件或数据源读取有效单词库（对应原 valid_words.txt）用于验证用户输入",
+    "score": "1",
+    "rationale": "readWords('valid_words.txt') 从文件读取有效单词库用于验证"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "JavaScript 代码必须实现随机选择目标单词的功能",
+    "score": "1",
+    "rationale": "generateHiddenWord 方法使用 Math.random() 随机选择目标单词"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "JavaScript 代码必须实现命令行交互界面（CLI），支持用户输入和输出显示",
+    "score": "1",
+    "rationale": "使用 readline 模块实现 CLI 交互，支持用户输入和 console.log 输出"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "JavaScript 代码必须正确处理用户输入的大小写，将输入统一转换为小写或大写进行比较",
+    "score": "1",
+    "rationale": "userGuess 方法中使用 .toLowerCase().trim() 统一转换为小写"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "JavaScript 代码必须验证用户输入的单词是否在有效单词库中，对无效单词给出提示且不消耗猜测次数",
+    "score": "1",
+    "rationale": "userGuess 方法中 while (!wordList.includes(userWord)) 循环验证，无效单词不消耗猜测次数"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "JavaScript 代码中的变量和函数命名必须采用 camelCase 命名规范，符合 JavaScript 社区惯例",
+    "score": "1",
+    "rationale": "变量和函数命名如 userWord、hiddenWord、generateGrid、updateKeyboard 等均采用 camelCase"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "JavaScript 代码必须包含适当的错误处理机制，处理文件读取失败、无效输入等异常情况",
+    "score": "1",
+    "rationale": "readWords 方法包含 try-catch 处理文件读取错误，返回空数组"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "JavaScript 代码必须在游戏结束时显示正确答案（无论玩家是否猜中）",
+    "score": "1",
+    "rationale": "游戏失败时显示 'The hidden word was' + hiddenWord，退出时也显示正确答案"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "JavaScript 代码必须使用现代 ES6+ 语法特性（如 const/let、箭头函数、模板字符串等）",
+    "score": "0",
+    "rationale": "使用了 const/let 和 class，但字符串拼接使用 + 而非模板字符串，箭头函数使用较少"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "JavaScript 代码必须采用模块化设计，将 Wordle 基础类和 HardWordle 扩展类分离为独立模块或文件",
+    "score": "1",
+    "rationale": "Wordle.js 和 HardWordle.js 分离为独立文件，使用 module.exports 导出"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "HardWordle 的 JavaScript 实现必须继承或复用 Wordle 的基础逻辑，体现面向对象或函数式的代码复用设计",
+    "score": "1",
+    "rationale": "HardWordle extends Wordle，继承基础类并重写 userGuess 方法"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "JavaScript 代码必须包含关键函数和复杂逻辑的注释说明，特别是字母匹配算法和困难模式约束逻辑",
+    "score": "0",
+    "rationale": "代码中仅有两处简短注释（hardModeRules 中），缺少对关键函数和复杂逻辑的详细注释说明"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "JavaScript 代码必须正确处理重复字母的匹配逻辑（例如目标词为 'apple'，猜测 'paper' 时应正确标识每个 'p' 的状态）",
+    "score": "0",
+    "rationale": "generateGrid 方法对重复字母处理不正确，使用 hiddenWord.includes(ch) 会导致所有重复字母都标黄，未考虑字母出现次数限制"
+  },
+  {
+    "rubric_id": "R21",
+    "rubric_content": "JavaScript 代码必须提供清晰的游戏状态提示，包括当前猜测次数、剩余次数、胜利或失败信息",
+    "score": "0",
+    "rationale": "代码显示胜利信息和猜测次数，但未显示剩余次数，游戏过程中缺少当前状态提示"
+  },
+  {
+    "rubric_id": "R22",
+    "rubric_content": "JavaScript 代码不得包含硬编码的目标单词，必须从词库中动态获取",
+    "score": "1",
+    "rationale": "目标单词通过 generateHiddenWord(hiddenWordList) 从词库动态获取，无硬编码"
+  },
+  {
+    "rubric_id": "R23",
+    "rubric_content": "JavaScript 代码必须能够在 Node.js 环境下直接运行，无需额外的构建步骤或第三方框架依赖",
+    "score": "1",
+    "rationale": "仅使用 Node.js 内置模块 fs 和 readline，可直接运行"
+  },
+  {
+    "rubric_id": "R24",
+    "rubric_content": "困难模式的 JavaScript 实现必须在玩家违反复用规则时给出明确的错误提示，说明哪些字母必须被使用或保持位置",
+    "score": "0",
+    "rationale": "错误提示仅说明'must contain all found letters'，未具体指出哪些字母必须使用或保持位置"
+  }
+]

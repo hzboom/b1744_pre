@@ -1,0 +1,142 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "转换后的 JavaScript 代码必须实现与原 Java 版 Wordle 完全相同的核心游戏逻辑，包括：玩家有5次尝试机会、单词长度为5个字母、通过颜色（或等效符号）反馈字母匹配情况（绿色表示字母和位置都正确，黄色表示字母正确但位置错误）。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "题目要求“convert”，意味着功能对等。虽然未在Prompt中明确列出所有游戏规则，但从Repo介绍和项目名称“Wordle”可以推断，必须复刻经典Wordle玩法。这是核心功能要求，属于隐性需求。可通过模型对比Java和JS代码逻辑来判断。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "转换后的代码必须包含两个独立的模块或类，分别对应原 `Wordle.java` 和 `HardWordle.java` 的功能，且两者之间的逻辑差异（即“困难模式”要求玩家必须复用已匹配的字母）必须被保留和正确实现。",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "Prompt明确提到了两个具体的源文件（Wordle.java 和 HardWordle.java），并要求将它们转换为JavaScript。这意味着需要保留这两个实体的独立性和它们各自的功能。这是明确的显式要求。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "JavaScript 代码必须能够从本地文件系统读取两个文本文件（例如 `common.txt` 和 `valid_words.txt` 或等价的命名），以分别获取目标词库和有效单词验证库，且文件读取逻辑应适配Node.js环境。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "Repo介绍明确指出项目通过读取这两个文件支持单词验证逻辑。转换到JavaScript（假设为Node.js环境）时，必须实现相应的文件I/O功能以维持程序的可运行性。这是从项目上下文推断出的隐性需求。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "转换后的 JavaScript 代码不应引入任何外部 npm 包或依赖，保持项目的“无需额外依赖”特性，仅使用 Node.js 原生模块（如 `fs`, `readline`）或纯 JavaScript 实现。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "Repo介绍强调原项目“无需额外依赖，可在任何支持 Java 的环境中直接运行”。为了保持这种简洁性和可移植性，转换后的JS版本也应尽可能避免外部依赖。这是从项目目标推断出的隐性需求。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "代码必须正确处理命令行交互，包括接收用户输入的猜测单词、显示游戏状态和反馈，并最终输出游戏结果（胜利/失败）。交互方式应从Java的Scanner/System.in-out转换为Node.js的相应机制（如`readline`）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "原项目是CLI游戏，用户交互是核心。转换时必须确保交互逻辑正确无误，从输入捕获到输出显示都需要适配目标环境。这是功能正确性的关键部分，属于隐性需求。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "单词验证逻辑必须严格：用户输入的猜测必须为5个字母，且必须存在于从`valid_words.txt`加载的有效单词集中，否则应提示重新输入，且此次尝试不计入总尝试次数。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是游戏规则的重要组成部分，确保公平性和逻辑完整性。虽然Prompt未详述，但从Repo描述和Wordle通用规则可推断。属于正确性范畴的隐性需求。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "目标单词应从`common.txt`文件中随机选取，且每次游戏运行应选取不同的单词（或具有随机性）。随机数生成逻辑应合理，避免可预测性。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "游戏可玩性的基础。原Java项目从文件读取词库，JS版本必须保持这一行为，并正确实现随机选择。这是逻辑正确性的隐性要求。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "困难模式（HardWordle）的逻辑必须被精确转换：在每次猜测后，任何被标记为绿色（位置正确）的字母，在后续的猜测中必须被用在相同的位置；任何被标记为黄色（字母正确但位置错误）的字母，在后续猜测中必须被使用，但位置可以不同。违反此规则应给出相应提示并可能要求重新输入。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是“困难模式”的核心定义，是游戏复杂性的关键。转换时必须确保这一特殊规则的逻辑被完整、准确地实现。属于高优先级的正确性隐性需求。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "代码应具有良好的错误处理机制，例如：文件不存在或读取失败、用户输入意外中断（如Ctrl+C）、输入输出流错误等，程序应能优雅降级或给出明确错误信息，而非直接崩溃。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "健壮性是生产级代码的重要指标。虽然原Java初学者项目可能简化了错误处理，但转换为JS时，考虑到CLI工具的实用性，应增加适当的错误处理以提高可维护性和用户体验。这是隐性需求。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "不得在代码库中提交任何与词库无关的敏感信息或硬编码本机路径（例如 /Users/xxx/... 或包含 token/密钥字样的常量）。",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "安全与可移植性基本要求；可通过静态扫描敏感关键词与绝对路径模式验证。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "转换后的代码结构应清晰，将不同的功能模块化（例如，将文件读取、单词验证、游戏逻辑、用户交互等分离为独立的函数或模块），避免将所有逻辑堆砌在单一的主函数中。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "模块化设计能显著提升代码的可读性、可测试性和可维护性。从Java的类结构转换到JS，应利用JS的特性（如函数、模块）来组织代码。这是可维护性方面的隐性需求。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "代码中不应包含任何明显的安全漏洞，例如：通过`eval()`函数执行用户输入、使用已弃用或不安全的Node.js API、或将敏感信息硬编码在代码中。",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "安全性是软件开发的基本原则。即使是一个简单的CLI游戏，也应避免引入已知的安全反模式。模型在转换时可能无意识引入不安全构造。这是安全性的隐性需求。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "游戏在连续多次运行（例如1000次）时，目标单词的选取分布应大致均匀，无明显的偏向性，这要求随机数生成器有足够的熵源或种子设置合理。",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "涉及随机算法的质量，属于性能/正确性的边界。简单的`Math.random()`在统计学上可能足够，但严格的均匀分布要求可能超出基础转换任务的范围。这是高级的、模型可能忽略的隐性需求。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "对于大型词库文件（例如超过10万单词），文件读取和单词查找（验证猜测是否在有效集、随机选择目标词）的操作应保持高效，时间复杂度不应劣于O(n)线性扫描，最好能使用Set等数据结构实现O(1)查找。",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "性能考量。原Java项目可能使用`ArrayList.contains()`进行线性查找，这在词库很大时效率低。一个高质量的转换应考虑性能优化。这是模型可能满足但容易忽略的隐性需求。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "代码应包含必要的注释，解释关键算法（如颜色反馈逻辑、困难模式规则验证）、复杂代码段的目的，以及模块/函数的主要职责，特别是从Java特定模式转换到JavaScript实现的部分。",
+    "type": "Documentation & Comments",
+    "necessity": "Implicit",
+    "rationale": "注释有助于他人（包括未来的自己）理解代码，尤其是在语言和范式转换的上下文中。良好的文档是项目可维护性的一部分。这是隐性需求。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "转换后的JavaScript程序应能够在不修改代码的情况下，通过改变引用的词库文件路径（或通过命令行参数指定）来适应不同的单词列表，即文件路径不应被硬编码死。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "可配置性提升了软件的灵活性。原Java项目可能硬编码了文件名，但一个更健壮的转换可以考虑使其可配置。这是提高可维护性的高级隐性需求，模型可能不会实现。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "程序应具备基本的输入验证和消毒，例如处理用户输入的前后空白字符，防止因意外空格导致单词验证失败。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "提升用户体验和程序健壮性。对用户输入进行简单的清理是良好实践。这属于正确性范畴的细节，模型可能遗漏。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "在游戏过程中，程序应实时显示清晰的尝试次数、已使用的字母反馈（例如，用图形或颜色字符在终端显示），并且输出格式在普通模式和困难模式下都应保持清晰一致。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "用户界面(CLI)的友好性。虽然核心是逻辑转换，但输出的可读性直接影响用户体验。这属于可维护性/用户体验的隐性需求。"
+  },
+  {
+    "rubric_id": "R19",
+    "rubric_content": "代码不应存在内存泄漏风险，例如：在循环中不断创建大型对象且未释放、未正确关闭文件流(`fs.createReadStream`)或readline接口。",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "资源管理是Node.js程序的重要方面。虽然对于一次性运行的CLI程序风险较低，但正确的资源释放是高质量代码的标志。这是模型在简单转换中可能不会考虑的严格性能/资源隐性需求。"
+  },
+  {
+    "rubric_id": "R20",
+    "rubric_content": "转换方案应考虑跨平台兼容性（Windows, macOS, Linux），例如使用`path`模块处理文件路径，避免使用平台特定的命令行指令或符号。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "确保转换后的程序能在原项目声称的“任何支持 Java 的环境”对应的JS环境（Node.js）中运行。涉及文件路径和行结束符等细节，是模型可能忽略的隐性正确性需求。"
+  }
+]

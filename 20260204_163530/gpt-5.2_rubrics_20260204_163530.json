@@ -1,0 +1,177 @@
+[
+  {
+    "rubric_id": "JWJS_R01",
+    "rubric_content": "必须将 repo 中的 Wordle.java 转换为可运行的 JavaScript 实现，并在代码变更中新增对应的 .js 文件（例如 Wordle.js）。",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求转换 Wordle.java 到 JavaScript；通过 diff 可验证是否新增/提供对应 JS 文件，属于显性要求。"
+  },
+  {
+    "rubric_id": "JWJS_R02",
+    "rubric_content": "必须将 repo 中的 HardWordle.java 转换为可运行的 JavaScript 实现，并在代码变更中新增对应的 .js 文件（例如 HardWordle.js）。",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求转换 HardWordle.java 到 JavaScript；通过 diff 可验证是否新增/提供对应 JS 文件，属于显性要求。"
+  },
+  {
+    "rubric_id": "JWJS_R03",
+    "rubric_content": "JavaScript 版本必须保持为命令行交互式程序（CLI），而不是改为 Web/GUI 程序。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "原项目为 CLI Wordle，prompt 要求“convert”而非重做形态；可从代码是否使用 stdin/stdout 交互而非浏览器 API 验证。"
+  },
+  {
+    "rubric_id": "JWJS_R04",
+    "rubric_content": "JavaScript 版本必须从 common.txt 读取目标词库，并从 valid_words.txt 读取有效单词库（而不是把词库硬编码到源代码中）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍明确依赖这两个文件支撑验证逻辑；可通过静态检查是否使用 fs 读取对应文件名，避免硬编码回归。"
+  },
+  {
+    "rubric_id": "JWJS_R05",
+    "rubric_content": "JavaScript 版本必须实现“随机选择一个 5 字母目标词”的逻辑（从 common.txt 中选择）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍说明玩法为随机目标词；可通过查找随机函数使用与从 common 词表取值的代码路径验证。"
+  },
+  {
+    "rubric_id": "JWJS_R06",
+    "rubric_content": "JavaScript 版本必须限制每次猜测为 5 个字母，并对非 5 字母输入进行提示/拒绝处理。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Wordle 核心规则为 5 字母；可静态检查是否存在长度校验分支与错误提示输出。"
+  },
+  {
+    "rubric_id": "JWJS_R07",
+    "rubric_content": "JavaScript 版本必须限制最多 5 次尝试（guess attempts），超过后结束游戏并告知答案或失败信息。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍明确 5 次尝试内猜出；可静态检查循环上限/计数器边界与结束逻辑。"
+  },
+  {
+    "rubric_id": "JWJS_R08",
+    "rubric_content": "每次猜测后必须输出字母匹配反馈，并区分“字母位置完全匹配（绿色）”与“字母存在但位置不匹配（黄色）”。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍明确以黄色/绿色标识反馈；可从代码中是否生成两种状态并打印验证（不要求真实颜色渲染，仅逻辑区分）。"
+  },
+  {
+    "rubric_id": "JWJS_R09",
+    "rubric_content": "字母反馈逻辑必须正确处理重复字母（例如目标词含重复字母时，黄色/绿色计数不得超过目标词中该字母出现次数）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Wordle 经典易错点；可通过静态检查是否采用计数/标记已匹配位置的算法而非简单 contains 判断。"
+  },
+  {
+    "rubric_id": "JWJS_R10",
+    "rubric_content": "必须在 JavaScript 版本中实现对“有效单词库 valid_words.txt”的校验：不在有效词表中的猜测应被拒绝并提示用户。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍强调有效单词库用于验证；可通过静态检查是否将 valid_words 加载到集合并用于 membership 判断。"
+  },
+  {
+    "rubric_id": "JWJS_R11",
+    "rubric_content": "Hard 模式（HardWordle.js）必须强制玩家复用此前已确定的匹配信息（例如已确定位置的绿色字母必须保留在同一位置）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍明确困难模式规则；可通过查找 hard mode 对历史约束的校验分支验证。"
+  },
+  {
+    "rubric_id": "JWJS_R12",
+    "rubric_content": "Hard 模式必须强制玩家包含此前已出现的“存在但位置不对（黄色）”字母（以合理方式约束后续猜测）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "困难模式要求复用已匹配字母通常包含黄色提示；可从代码中是否记录 requiredLetters 并在后续校验中 enforce 验证。"
+  },
+  {
+    "rubric_id": "JWJS_R13",
+    "rubric_content": "JavaScript 版本必须使用 Node.js 标准库进行文件读取与 CLI 输入（例如 fs、readline），不得引入第三方依赖。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍强调“无需额外依赖”；可通过 package.json 依赖为空/不存在及 require/import 仅指向内建模块验证。"
+  },
+  {
+    "rubric_id": "JWJS_R14",
+    "rubric_content": "代码中不得保留任何 Java 源码片段（例如 public class、import java.*、System.out.println 等）作为未转换的残留实现。",
+    "type": "Correctness",
+    "necessity": "Explicit",
+    "rationale": "要求“convert ... files to javascript”，不应残留 Java 语法；可通过静态文本扫描验证。"
+  },
+  {
+    "rubric_id": "JWJS_R15",
+    "rubric_content": "JavaScript 版本必须对文件读取失败提供明确错误信息（例如 common.txt/valid_words.txt 不存在时输出可读错误并退出）。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "CLI 程序应具备基本错误处理；可通过检查 try/catch 或错误回调与 process.exit 路径验证。"
+  },
+  {
+    "rubric_id": "JWJS_R16",
+    "rubric_content": "在词表加载后，必须使用 Set（或等价哈希结构）存储 valid_words 以保证单词校验为均摊 O(1) 查询，而不是线性搜索数组。",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "有效词表可能较大，线性搜索影响交互性能；可静态检查是否使用 new Set(...) 并以 set.has(...) 校验。"
+  },
+  {
+    "rubric_id": "JWJS_R17",
+    "rubric_content": "JavaScript 版本必须将核心判定逻辑抽取为纯函数（例如 scoreGuess(guess, target)），并与 CLI 交互代码分离。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "可维护性要求：便于测试与复用；可通过文件结构/函数边界与 readline 逻辑是否分层验证。"
+  },
+  {
+    "rubric_id": "JWJS_R18",
+    "rubric_content": "必须提供最少一个可静态检查到的运行入口说明（例如 README 中给出 node Wordle.js 的运行方式或在代码顶部注释说明）。",
+    "type": "Documentation & Comments",
+    "necessity": "Implicit",
+    "rationale": "转换语言后需要可用的运行说明；可通过 README 变更或源文件注释中包含运行命令验证。"
+  },
+  {
+    "rubric_id": "JWJS_R19",
+    "rubric_content": "不得在代码库中提交任何与词库无关的敏感信息或硬编码本机路径（例如 /Users/xxx/... 或包含 token/密钥字样的常量）。",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "安全与可移植性基本要求；可通过静态扫描敏感关键词与绝对路径模式验证。"
+  },
+  {
+    "rubric_id": "JWJS_R20",
+    "rubric_content": "必须新增一组单元测试（例如使用 Node 内置 test runner 或断言库）覆盖：重复字母评分、有效词校验、Hard 模式约束三类场景。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "转换语言易引入回归，测试可验证关键规则；可通过新增测试文件/测试用例文本与断言内容静态检查。"
+  },
+  {
+    "rubric_id": "JWJS_R21",
+    "rubric_content": "必须实现 ANSI 颜色渲染：绿色使用 \\x1b[32m，黄色使用 \\x1b[33m，并在每次输出后 reset 为 \\x1b[0m。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍提到“黄色和绿色标识”，此条将其提升为严格可验证的输出规范；可通过静态检查是否包含指定转义序列。"
+  },
+  {
+    "rubric_id": "JWJS_R22",
+    "rubric_content": "必须支持命令行参数 --seed=<number> 以固定随机目标词选择，使得同一种子下目标词选择可复现。",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "可复现性是高级增强需求（便于测试/教学）；可通过静态检查是否解析 process.argv、实现可注入随机源或种子 PRNG 验证。"
+  },
+  {
+    "rubric_id": "JWJS_R23",
+    "rubric_content": "词表加载必须采用异步非阻塞方式（fs.promises 或流式读取），不得使用 fs.readFileSync。",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "严格性能/响应性要求（高级约束），可通过静态检查是否出现 readFileSync 以及是否使用 promises/streams 验证。"
+  },
+  {
+    "rubric_id": "JWJS_R24",
+    "rubric_content": "必须实现输入超时：若用户在 30 秒内未输入猜测，则自动退出并提示超时。",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是额外高级交互功能；可通过静态检查是否使用 setTimeout 与 readline 的 close/abort 逻辑验证。"
+  },
+  {
+    "rubric_id": "JWJS_R25",
+    "rubric_content": "必须新增 TypeScript 类型定义文件（.d.ts）或直接将实现改为 TypeScript（.ts），并为关键函数标注类型。",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "这是明显超出基本“转换为 JavaScript”的更高要求，模型产物常缺失；可通过 diff 检查是否新增 .ts/.d.ts 以及类型标注语法验证。"
+  }
+]
